@@ -73,7 +73,7 @@
     <p class="eyebrow">Super Mario Bros. &middot; solo from the screen</p>
     <h1>One Cadence brain beat all of World 1 in a single 5-life gauntlet</h1>
     <p class="lede">Brain W1b ("the balanced finisher", trained overnight 10/31) cleared 1-1, 1-2, 1-3 and 1-4 (Bowser) back to back with the same weights, losing three lives on 1-3, then ran out on 2-1, a level it never trained on. On 50 held-out starts per level it clears 1-1 7, 1-2 8, 1-3 9 and 1-4 27 times: every level, none consistently yet. Other brains still do better on single levels (1-1 50/50 with W1_F2ck110, 1-4 50/50). Every button in every clip is the brain's.</p>
-    <p class="lede"><b>Latest (11/25):</b> Romulus, the last brain built from scratch, practices from just before its own failures and learns mostly from its own play. Read at chunk 100: split. RomulusB cleared 112 of 1,920 practice attempts against 38 for the same starting brain without the two changes; RomulusA 58 against 64. Then, with unlimited lives and 30 tries per level, RomulusB cleared 8 of the 28 levels in worlds 1 to 7 at its best checkpoint (5 at chunk 100), including 7-3, in World 7, which no brain here has been coached on so far. 1-2 and 2-1 still beat it every time. Before Romulus, Camillus (memory on the fixed labels) and Agrippa (one level at a time) both read no effect. <a href="#endless">Keeps trying</a>, <a href="#romulus">Romulus</a>, <a href="#public-gauntlet">gauntlets</a>.</p>
+    <p class="lede"><b>Latest (12/01):</b> A play-time rule, registered before any play: when the brain goes 40 decisions (2.7 s) without getting further, it picks its buttons by sampling its own output (temperature 0.2) instead of always taking its top choice, until it gets further again. Nothing is learned. The switch is a hand-written rule that reads Mario's position from the game's memory (the same counter that ends an attempt after 15 s); the brain never sees it and only chooses the buttons. On 1,344 paired attempts (6 Romulus checkpoints, 28 levels, 8 starts each) clears on the coached levels went from 93 to 131 of 1,152 (24 of the 38 new ones on 1-1 and 3-2). On World 7, which no brain here is coached on, there were no new clears, and furthest x rose 36 px on average: most World 7 attempts end in a death, not a stall. A separate check of 27 Romulus checkpoints on World 7 (864 attempts) found 2 clears, both on 7-3 (which reuses 2-3's layout), and no clear gain between chunks 100 and 230. <a href="#stallbreak">Stall breaking</a>.</p>
   </section>
 
   <figure>
@@ -105,10 +105,10 @@
     </div>
   </div>
 
-  <p class="updated">Last updated 2026-11-26 13:37 EST. Romulus trains on Cadence 0.101.0 (identical play and learning to 0.99.0 here, checked); Fabius and Cato2 trained on 0.95.0, the Scipio, Marcellus, Camillus and Agrippa brains on 0.99.0. Older brains trained on Cadence (cadence-net) 0.91.1 and re-scored on 0.91.3: identical answers, identical scores. The 10/31 overnight brains trained on 0.91.3. Cadence is by Pragma Research; this experiment is independent.</p>
+  <p class="updated">Last updated 2026-12-01 22:42 EST. Romulus trains on Cadence 0.101.0 (identical play and learning to 0.99.0 here, checked); Fabius and Cato2 trained on 0.95.0, the Scipio, Marcellus, Camillus and Agrippa brains on 0.99.0. Older brains trained on Cadence (cadence-net) 0.91.1 and re-scored on 0.91.3: identical answers, identical scores. The 10/31 overnight brains trained on 0.91.3. Cadence is by Pragma Research; this experiment is independent.</p>
 
   <nav class="toc" aria-label="On this page">
-    <a href="#goal">The goal</a><a href="#endless">Keeps trying</a><a href="#romulus">Romulus</a><a href="#scipio">Scipio</a><a href="#marcellus">Marcellus</a><a href="#camillus">Camillus</a><a href="#agrippa">Agrippa</a><a href="#public-gauntlet">Public gauntlet</a><a href="#fabius">Fabius vs Cato2</a><a href="#plateau">Plateau test</a><a href="#coldstart">Cold start</a><a href="#memory">Memory night</a><a href="#best">Best per level</a><a href="#scoreboard">Scoreboard</a><a href="#brains">Meet the brains</a><a href="#gauntlet">Gauntlet</a><a href="#tests">Tests</a><a href="#latest">Latest</a><a href="#clips">Clips</a><a href="#how">How it learned</a><a href="#caveats">Caveats</a>
+    <a href="#goal">The goal</a><a href="#stallbreak">Stall breaking</a><a href="#endless">Keeps trying</a><a href="#romulus">Romulus</a><a href="#scipio">Scipio</a><a href="#marcellus">Marcellus</a><a href="#camillus">Camillus</a><a href="#agrippa">Agrippa</a><a href="#public-gauntlet">Public gauntlet</a><a href="#fabius">Fabius vs Cato2</a><a href="#plateau">Plateau test</a><a href="#coldstart">Cold start</a><a href="#memory">Memory night</a><a href="#best">Best per level</a><a href="#scoreboard">Scoreboard</a><a href="#brains">Meet the brains</a><a href="#gauntlet">Gauntlet</a><a href="#tests">Tests</a><a href="#latest">Latest</a><a href="#clips">Clips</a><a href="#how">How it learned</a><a href="#caveats">Caveats</a>
   </nav>
 
   <h2 id="goal">The goal: World 8, never coached</h2>
@@ -117,6 +117,33 @@
     <p>World 8 is the final world. No brain is ever coached on it or trained with a coach's labels there: whatever it learns on World 8 it learns by its own play. The gate is 8-1 to 8-4 cleared with at most one death across all four levels. The plan coaches worlds 1 to 7. (Until 11/6 the exam was World 4, and before that World 2.) Nothing on this page has played World 8 yet. So far Fabius, Cato2 and Scipio are coached on worlds 1 to 6 (24 levels), with World 7 held out as a development check.</p>
     <p class="small dim">The coach is verified on worlds 1 to 7: 164 of 168 test runs (6 starts per level) reach the flag, 11/8, assembled from six runs at the current settings (not one fresh pass). Worlds 1 to 3 72 of 72; worlds 4 to 7 92 of 96. Only 5-3 and 6-3 are short, 4 of 6 each (long leaps off high lifts). <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/coach/COACH.md">COACH.md</a>. Planning lives in GitHub issues: <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/1">#1 roadmap</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/2">#2 World 8</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/4">#4 plateau test</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/11">#11 Fabius vs Cato2</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/12">#12 Scipio</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/13">#13 Marcellus</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/14">#14 Romulus</a>.</p>
   </div>
+
+  <h2 id="stallbreak">Stall breaking and the World 7 check (12/01)</h2>
+  <p>Greedy play (always the top choice) is deterministic, so a brain that stops making progress usually sits in the same loop until the
+  15 s limit ends the attempt (275 of the 340 stalled attempts here). The rule tested here changes only that: after 40 decisions without a new furthest x, the brain's
+  buttons are drawn from its own output until it gets further, then it goes back to its top choice. The switch is a hand-written rule that reads Mario's position from the game's memory (the same counter that ends an attempt after 15 s); the brain never sees it and only chooses the buttons. Both rules play exactly
+  like greedy until the first stall, so only the 340 attempts that stalled were replayed, each paired with its greedy twin.</p>
+  <div class="tw"><table><thead><tr><th>policy (same 6 checkpoints)</th><th class="n">coached clears of 1,152</th><th class="n">coached mean x</th><th class="n">World 7 clears of 192</th><th class="n">World 7 mean x</th></tr></thead><tbody>
+    <tr><td>greedy</td><td class="n">93</td><td class="n">1121</td><td class="n">0</td><td class="n">698</td></tr>
+    <tr><td>sample at temperature 0.05 after a stall</td><td class="n">126</td><td class="n">1232</td><td class="n">0</td><td class="n">732</td></tr>
+    <tr><td>sample at temperature 0.2 after a stall</td><td class="n">131</td><td class="n">1269</td><td class="n">0</td><td class="n">734</td></tr>
+  </tbody></table></div>
+  <p class="small dim">Registered pass rule, all four needed: coached clears up by at least 5 (exact sign test, p &lt; 0.05); World 7
+  furthest x up by at least one standard error; no World 7 clears lost; coached furthest x not down. Both passed (new coached
+  clears 33 and 38, none lost; World 7 +157 and +168 px on the 41 stalled attempts, standard error about 50). Greedy never
+  went on to clear after a stall here, so no clears were lost; 24 of the 38 new ones are on 1-1 (4 to 20 of 48) and 3-2 (+8).
+  On World 7 the 41 stalled attempts come from 22 distinct greedy runs (some starts play out identically), and per
+  checkpoint the gain is +133 px with a standard error of 75 (two of six checkpoints slightly negative): it passes the
+  registered rule, but as an effect it is weak. Temperature 0.2 had more new clears, so it becomes the policy for the
+  World 8 exam. The registered prediction gave either rule a 15% chance to pass. Files:
+  <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/newyear/stallbreak_REGISTRATION.md">registration</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/newyear/stallbreak_RESULTS.md">results</a>.</p>
+  <p><b>World 7 check.</b> Every 10th checkpoint of RomulusA (100 to 230) and RomulusB (100 to 220), greedy, 8 starts per level:
+  mean furthest x 758 (516 to 958 per checkpoint; 7-1 599, 7-2 804, 7-3 1000, 7-4 630), 2 clears in 864 attempts (both 7-3,
+  which reuses 2-3's layout; 7-2 reuses 2-2's), and no clear trend between chunks 100 and 230 (rank correlation with chunk
+  +0.42 for A, -0.28 for B, one seed each). On World 7 the brains get partway and almost never finish; no untrained
+  baseline was run, so how much of that is learned isn't measured. The checkpoint for the World 8 exam will be picked
+  on this measure, by a rule fixed in advance: <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/newyear/w7meter_REGISTRATION.md">registration</a>,
+  <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/newyear/w7meter_RESULTS.md">results</a>.</p>
 
   <h2 id="endless">Keeps trying (11/25): RomulusB, unlimited lives, 30 tries per level</h2>
   <p>Sean's idea: let the best Romulus brain play the levels in order and just keep trying. Worlds 1 to 7 from 1-1, no learning between tries, unlimited lives. A level gets up to 30 tries; after 30 failures the brain moves on to the next level anyway, so every level gets its chance. World 8 is never played (it is the test). Each try starts after a different number of idle frames: the game and the brain are both deterministic, so the same start would replay the same run.</p>
@@ -685,6 +712,8 @@
 
   <h2 id="latest">Latest</h2>
   <ul class="log" id="latest-new">
+    <li><time>12/01 22:40</time><span><b>Stall breaking passes:</b> after 40 decisions without progress the brain samples its own output (temperature 0.2) until it gets further. Coached clears 93 to 131 of 1,152 (mostly 1-1 and 3-2; the 340 stalled attempts replayed, paired); World 7 no new clears, +36 px furthest x on average. The switch is a hand-written rule reading Mario's position from the game. Registered before any play; it is now the World 8 exam policy. <a href="#stallbreak">Stall breaking</a>.</span></li>
+    <li><time>12/01 20:45</time><span><b>World 7 check:</b> 27 Romulus checkpoints, 864 attempts on the never-coached World 7: 2 clears (both 7-3), mean furthest x 758, no clear gain from more training. <a href="#stallbreak">Stall breaking</a>.</span></li>
     <li><time>11/26 13:30</time><span><b>Romulus over all 19 checkpoints:</b> B 188 vs 79 (+109, about +57 per 10 checkpoints), far past the bar; A 144 vs 102 (+42, about +22 per 10 against a bar of about 23 per 10, or 44 on the total), just inside. A leans the same way as B but does not count; the read stays split (helps). <a href="#romulus">Romulus</a>.</span></li>
     <li><time>11/25 20:52</time><span><b>Camillus memory and 4-4:</b> a straight-line readout of Camillus's memory predicts the coach's wait or go on the 4-4 stall right 37 to 44% of the time, below the 51% of always guessing the commoner answer. The screen alone got 55%, no better than knowing how long it has stood there, so neither shows 4-4's timing to a straight-line readout. <a href="#camillus">Camillus</a>.</span></li>
     <li><time>11/25 20:27</time><span><b>Keeps trying: RomulusB cleared 8 of 28.</b> Worlds 1 to 7 in order, unlimited lives, 30 tries per level, then on to the next. At checkpoint 96 it cleared 1-1, 1-4, 2-3, 2-4, 3-4, 4-1, 6-1 and 7-3 (World 7 has never been coached); at checkpoint 100, 5 levels. 1-2 and 2-1: 0 of 30 at both. <a href="#endless">Keeps trying</a>.</span></li>
