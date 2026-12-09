@@ -105,10 +105,10 @@
     </div>
   </div>
 
-  <p class="updated">Last updated 2026-12-01 22:42 EST. Romulus trains on Cadence 0.101.0 (identical play and learning to 0.99.0 here, checked); Fabius and Cato2 trained on 0.95.0, the Scipio, Marcellus, Camillus and Agrippa brains on 0.99.0. Older brains trained on Cadence (cadence-net) 0.91.1 and re-scored on 0.91.3: identical answers, identical scores. The 10/31 overnight brains trained on 0.91.3. Cadence is by Pragma Research; this experiment is independent.</p>
+  <p class="updated">Last updated 2026-12-09 16:00 EST. Romulus trains on Cadence 0.101.0 (identical play and learning to 0.99.0 here, checked); Fabius and Cato2 trained on 0.95.0, the Scipio, Marcellus, Camillus and Agrippa brains on 0.99.0. Older brains trained on Cadence (cadence-net) 0.91.1 and re-scored on 0.91.3: identical answers, identical scores. The 10/31 overnight brains trained on 0.91.3. Cadence is by Pragma Research; this experiment is independent.</p>
 
   <nav class="toc" aria-label="On this page">
-    <a href="#goal">The goal</a><a href="#stallbreak">Stall breaking</a><a href="#endless">Keeps trying</a><a href="#romulus">Romulus</a><a href="#scipio">Scipio</a><a href="#marcellus">Marcellus</a><a href="#camillus">Camillus</a><a href="#agrippa">Agrippa</a><a href="#public-gauntlet">Public gauntlet</a><a href="#fabius">Fabius vs Cato2</a><a href="#plateau">Plateau test</a><a href="#coldstart">Cold start</a><a href="#memory">Memory night</a><a href="#best">Best per level</a><a href="#scoreboard">Scoreboard</a><a href="#brains">Meet the brains</a><a href="#gauntlet">Gauntlet</a><a href="#tests">Tests</a><a href="#latest">Latest</a><a href="#clips">Clips</a><a href="#how">How it learned</a><a href="#caveats">Caveats</a>
+    <a href="#goal">The goal</a><a href="#practice7">Own practice</a><a href="#stallbreak">Stall breaking</a><a href="#endless">Keeps trying</a><a href="#romulus">Romulus</a><a href="#scipio">Scipio</a><a href="#marcellus">Marcellus</a><a href="#camillus">Camillus</a><a href="#agrippa">Agrippa</a><a href="#public-gauntlet">Public gauntlet</a><a href="#fabius">Fabius vs Cato2</a><a href="#plateau">Plateau test</a><a href="#coldstart">Cold start</a><a href="#memory">Memory night</a><a href="#best">Best per level</a><a href="#scoreboard">Scoreboard</a><a href="#brains">Meet the brains</a><a href="#gauntlet">Gauntlet</a><a href="#tests">Tests</a><a href="#latest">Latest</a><a href="#clips">Clips</a><a href="#how">How it learned</a><a href="#caveats">Caveats</a>
   </nav>
 
   <h2 id="goal">The goal: World 8, never coached</h2>
@@ -117,6 +117,43 @@
     <p>World 8 is the final world. No brain is ever coached on it or trained with a coach's labels there: whatever it learns on World 8 it learns by its own play. The gate is 8-1 to 8-4 cleared with at most one death across all four levels. The plan coaches worlds 1 to 7. (Until 11/6 the exam was World 4, and before that World 2.) Nothing on this page has played World 8 yet. So far Fabius, Cato2 and Scipio are coached on worlds 1 to 6 (24 levels), with World 7 held out as a development check.</p>
     <p class="small dim">The coach is verified on worlds 1 to 7: 164 of 168 test runs (6 starts per level) reach the flag, 11/8, assembled from six runs at the current settings (not one fresh pass). Worlds 1 to 3 72 of 72; worlds 4 to 7 92 of 96. Only 5-3 and 6-3 are short, 4 of 6 each (long leaps off high lifts). <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/coach/COACH.md">COACH.md</a>. Planning lives in GitHub issues: <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/1">#1 roadmap</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/2">#2 World 8</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/4">#4 plateau test</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/11">#11 Fabius vs Cato2</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/12">#12 Scipio</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/13">#13 Marcellus</a>, <a href="https://github.com/sean-mcclane832/cadence-arcade/issues/14">#14 Romulus</a>.</p>
   </div>
+
+  <h2 id="practice7">Own practice on World 7 (12/05 to 12/09): no gain on held-out starts</h2>
+  <p>Can a brain get better at levels nobody coaches it on by practising them itself? That is the only way anything can
+  improve on World 8, so it was tried on World 7 first. RomulusBw is RomulusB as it was at chunk 300, plus World 7 (never
+  coached) as practice levels. Every training round it plays its own World 7 attempts, from replays of its furthest attempt
+  so far and from random starts, sampling its own output. It keeps its furthest attempt per level and learns only from the
+  new stretch of an attempt that beat it by at least 32 px (at most 5% of its lessons). Worlds 1 to 6 are coached exactly as
+  in B. It was compared with B's own continuation at the same chunks, on 8 World 7 starts never used for practice or for
+  any pick (96 attempts per checkpoint, exam policy).</p>
+  <div class="tw"><table><thead><tr><th>checkpoint</th><th class="n">310</th><th class="n">320</th><th class="n">330</th><th class="n">340</th><th class="n">350</th><th class="n">360</th><th class="n">370</th><th class="n">380</th><th class="n">390</th><th class="n">400</th><th class="n">410</th><th class="n">420</th></tr></thead><tbody>
+    <tr><td>Bw, World 7 mean x</td><td class="n">860</td><td class="n">968</td><td class="n">913</td><td class="n">687</td><td class="n">868</td><td class="n">1015</td><td class="n">972</td><td class="n">988</td><td class="n">963</td><td class="n">750</td><td class="n">656</td><td class="n">609</td></tr>
+    <tr><td>B, World 7 mean x</td><td class="n">903</td><td class="n">765</td><td class="n">733</td><td class="n">1047</td><td class="n">689</td><td class="n">821</td><td class="n">719</td><td class="n">1052</td><td class="n">976</td><td class="n">1011</td><td class="n">828</td><td class="n">996</td></tr>
+    <tr><td>Bw minus B</td><td class="n">-43</td><td class="n">+204</td><td class="n">+180</td><td class="n">-360</td><td class="n">+179</td><td class="n">+193</td><td class="n">+253</td><td class="n">-65</td><td class="n">-13</td><td class="n">-261</td><td class="n">-172</td><td class="n">-387</td></tr>
+  </tbody></table></div>
+  <p class="small dim">Registered pass rule (12/01, before the fork), all four needed: the mean of Bw minus B over the 12
+  checkpoints above the noise floor (113 px: two standard deviations of a mean of 12 unpaired differences, from B's own
+  spread on chunks 200 to 300, measured before Bw existed); above the gap between B and a sibling fork with no World 7
+  practice (48 px, from 2 checkpoints only); the same sign on 7-1 + 7-4, the two layouts World 7 doesn't share with
+  earlier worlds; coached clears not down by more than 32 per 10 checkpoints. Result: -24 px (fails the first two);
+  7-1 + 7-4 -105 (same sign); coached clears 176 vs 198.5 per 10 checkpoints, -22.5 (inside the limit). One run per arm,
+  so a small gain could hide in the noise; a large one would have shown. The registered prediction gave "helps" a 15%
+  chance; all four committed ranges held (floor, primary, taught rows, self share), and the 45% call on a practice clear
+  came true. Files:
+  <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/newyear/t4practice_PLAN.md">registration and data log</a>,
+  <a href="https://github.com/sean-mcclane832/cadence-arcade/blob/master/mario/newyear/t4practice_RESULTS.md">results</a>.</p>
+  <ul>
+    <li><b>Practice moved its own records a long way.</b> Its furthest x in practice rose 1,066 to 2,167 px per level
+    past round 1, and practice attempts reached the flag on 7-1, 7-2 and 7-3, mostly from replays of its own earlier
+    attempts (7-3 once from the start). Never on 7-4.</li>
+    <li><b>No gain on held-out starts.</b> On the held-out starts, Bw minus B swung from -387 to +253 px between checkpoints.
+    The first seven averaged +87, the last five were all below zero, and Bw's last two checkpoints are its two lowest.
+    Clears on the held-out starts: 21 vs 24 of 1,152. By level, 7-4 carries the loss (-230 px); 7-1 to 7-3 are +20 to +92.</li>
+    <li><b>For World 8.</b> By the rule fixed before this read, the checkpoint picked on 12/21 by the World 7 measure sits
+    the exam, not a practised copy, unless a World 8 practice comparison on 12/28 is allowed to choose (open). A World 8
+    practice week (12/22 to 12/28) still runs on a copy of the pick, with a rule added for practice after a level's first
+    flag, which this test did not cover.</li>
+  </ul>
 
   <h2 id="stallbreak">Stall breaking and the World 7 check (12/01)</h2>
   <p>Greedy play (always the top choice) is deterministic, so a brain that stops making progress usually sits in the same loop until the
@@ -712,6 +749,7 @@
 
   <h2 id="latest">Latest</h2>
   <ul class="log" id="latest-new">
+    <li><time>12/09 16:00</time><span><b>Own practice on World 7 fails its registered rule:</b> RomulusBw (B plus its own practice on the never-coached World 7) vs B over 12 checkpoints on held-out starts: -24 px against a 113 px floor. Its practice records rose 1,066 to 2,167 px per level, mostly from replays of its own attempts, but held-out play showed no gain. Registered before the fork; one run per arm. <a href="#practice7">Own practice</a>.</span></li>
     <li><time>12/01 22:40</time><span><b>Stall breaking passes:</b> after 40 decisions without progress the brain samples its own output (temperature 0.2) until it gets further. Coached clears 93 to 131 of 1,152 (mostly 1-1 and 3-2; the 340 stalled attempts replayed, paired); World 7 no new clears, +36 px furthest x on average. The switch is a hand-written rule reading Mario's position from the game. Registered before any play; it is now the World 8 exam policy. <a href="#stallbreak">Stall breaking</a>.</span></li>
     <li><time>12/01 20:45</time><span><b>World 7 check:</b> 27 Romulus checkpoints, 864 attempts on the never-coached World 7: 2 clears (both 7-3), mean furthest x 758, no clear gain from more training. <a href="#stallbreak">Stall breaking</a>.</span></li>
     <li><time>11/26 13:30</time><span><b>Romulus over all 19 checkpoints:</b> B 188 vs 79 (+109, about +57 per 10 checkpoints), far past the bar; A 144 vs 102 (+42, about +22 per 10 against a bar of about 23 per 10, or 44 on the total), just inside. A leans the same way as B but does not count; the read stays split (helps). <a href="#romulus">Romulus</a>.</span></li>
